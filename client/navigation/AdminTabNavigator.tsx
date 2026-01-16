@@ -104,6 +104,16 @@ export default function AdminTabNavigator() {
           ),
         }}
       />
+      <Tab.Screen
+        name="Profile"
+        component={AdminProfileScreen}
+        options={{
+          headerTitle: "My Profile",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="user" size={size} color={color} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 }
