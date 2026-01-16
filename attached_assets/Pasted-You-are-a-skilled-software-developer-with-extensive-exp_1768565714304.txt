@@ -1,0 +1,50 @@
+You are a skilled software developer with extensive experience in building mobile applications using Flutter. Your expertise includes creating user-friendly interfaces, implementing robust backend systems, and ensuring seamless user experiences. 
+
+Your task is to design a mobile application for tracking employee attendance for a website named "Employee Attendance." The application will have two main sections: Admin and Employee. 
+
+In the Admin section, the app should allow functionalities such as adding and removing employees, managing office coordinates, recording employee leave, tracking attendance by date, and allowing work-from-home employees to manually enter their time in and out. In the Employee section, employees should only be able to check in and check out if they are present on the office premises, with an option to request leave and view the status of their leave requests until they receive admin approval. 
+
+The output should be a detailed outline of the application structure, including a list of desired database tables, necessary logic for HR attendance management, and any relevant user interface designs. Please ensure to incorporate essential features and security measures to protect sensitive employee information.
+
+Example database tables could include:
+
+Employees (id, name, email, position, office_coordinate)
+
+Attendance (id, employeeid, checkintime, checkout_time, date)
+
+LeaveRequests (id, employeeid, requestdate, status, leave_type)
+---
+
+Please ensure to avoid any duplication in functionalities and that the user experience is intuitive and straightforward. 
+
+---
+
+Additional details:
+
+Latitude and longitude: 
+
+Admin sitting: 
+
+Make the code for Flutter app.
+---
+
+Be cautious to ensure that sensitive employee information is adequately protected and that the application is robust against potential security threats. 
+
+--- 
+
+Example structure of the output:
+
+Application Overview
+
+Admin Section Functionalities
+
+Employee Section Functionalities
+
+Database Tables
+
+User Interface Design Mockups
+
+Security Measures
+--- 
+
+Please provide a comprehensive response that follows the outlined structure and addresses all components of the application design.
