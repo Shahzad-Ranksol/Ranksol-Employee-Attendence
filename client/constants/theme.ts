@@ -1,30 +1,56 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+const tintColorLight = "#0066CC";
+const tintColorDark = "#4DA3FF";
 
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: "#1A1A2E",
+    textSecondary: "#6B7280",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#687076",
+    tabIconDefault: "#9CA3AF",
     tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    link: "#0066CC",
+    success: "#10B981",
+    warning: "#F59E0B",
+    error: "#EF4444",
+    pending: "#F59E0B",
+    approved: "#10B981",
+    rejected: "#EF4444",
+    backgroundRoot: "#F8FAFC",
+    backgroundDefault: "#FFFFFF",
+    backgroundSecondary: "#F1F5F9",
+    backgroundTertiary: "#E2E8F0",
+    border: "#E2E8F0",
+    cardShadow: "rgba(0, 0, 0, 0.08)",
+    checkInGreen: "#059669",
+    checkOutRed: "#DC2626",
+    adminAccent: "#7C3AED",
+    employeeAccent: "#0066CC",
   },
   dark: {
-    text: "#ECEDEE",
+    text: "#F8FAFC",
+    textSecondary: "#94A3B8",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#9BA1A6",
+    tabIconDefault: "#64748B",
     tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    link: "#4DA3FF",
+    success: "#34D399",
+    warning: "#FBBF24",
+    error: "#F87171",
+    pending: "#FBBF24",
+    approved: "#34D399",
+    rejected: "#F87171",
+    backgroundRoot: "#0F172A",
+    backgroundDefault: "#1E293B",
+    backgroundSecondary: "#334155",
+    backgroundTertiary: "#475569",
+    border: "#334155",
+    cardShadow: "rgba(0, 0, 0, 0.3)",
+    checkInGreen: "#10B981",
+    checkOutRed: "#EF4444",
+    adminAccent: "#A78BFA",
+    employeeAccent: "#4DA3FF",
   },
 };
 
@@ -38,18 +64,18 @@ export const Spacing = {
   "3xl": 32,
   "4xl": 40,
   "5xl": 48,
-  inputHeight: 48,
-  buttonHeight: 52,
+  inputHeight: 52,
+  buttonHeight: 56,
 };
 
 export const BorderRadius = {
   xs: 8,
   sm: 12,
-  md: 18,
-  lg: 24,
-  xl: 30,
-  "2xl": 40,
-  "3xl": 50,
+  md: 16,
+  lg: 20,
+  xl: 24,
+  "2xl": 32,
+  "3xl": 40,
   full: 9999,
 };
 
@@ -93,13 +119,9 @@ export const Typography = {
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: "system-ui",
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: "ui-serif",
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: "ui-rounded",
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: "ui-monospace",
   },
   default: {
