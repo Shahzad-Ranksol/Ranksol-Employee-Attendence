@@ -42,10 +42,23 @@ export interface OfficeSettings {
   name: string;
 }
 
+export interface WFHRequest {
+  id: string;
+  employeeId: string;
+  requestDate: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+  status: "pending" | "approved" | "rejected";
+  adminNotes?: string;
+  createdAt: string;
+}
+
 const KEYS = {
   EMPLOYEES: "employees",
   ATTENDANCE: "attendance",
   LEAVE_REQUESTS: "leave_requests",
+  WFH_REQUESTS: "wfh_requests",
   OFFICE_SETTINGS: "office_settings",
   CURRENT_USER: "current_user",
 };
@@ -221,6 +234,81 @@ export const storage = {
     requests[index] = { ...requests[index], ...updates };
     await AsyncStorage.setItem(KEYS.LEAVE_REQUESTS, JSON.stringify(requests));
     return requests[index];
+  },
+
+  async getWFHRequests(): Promise<WFHRequest[]> {
+    try {
+      const data = await AsyncStorage.getItem(KEYS.WFH_REQUESTS);
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  },
+
+  async getWFHRequestsByEmployee(employeeId: string): Promise<WFHRequest[]> {
+    const requests = await this.getWFHRequests();
+    return requests.filter((r) => r.employeeId === employeeId);
+  },
+
+  async createWFHRequest(
+    request: Omit<WFHRequest, "id" | "status" | "createdAt">
+  ): Promise<WFHRequest> {
+    const requests = await this.getWFHRequests();
+    const newRequest: WFHRequest = {
+      ...request,
+      id: uuidv4(),
+      status: "pending",
+      createdAt: new Date().toISOString(),
+    };
+
+    requests.push(newRequest);
+    await AsyncStorage.setItem(KEYS.WFH_REQUESTS, JSON.stringify(requests));
+    return newRequest;
+  },
+
+  async updateWFHRequest(
+    id: string,
+    updates: Partial<WFHRequest>
+  ): Promise<WFHRequest | null> {
+    const requests = await this.getWFHRequests();
+    const index = requests.findIndex((r) => r.id === id);
+    if (index === -1) return null;
+
+    requests[index] = { ...requests[index], ...updates };
+    await AsyncStorage.setItem(KEYS.WFH_REQUESTS, JSON.stringify(requests));
+    return requests[index];
+  },
+
+  async hasApprovedWFHForDate(employeeId: string, date: string): Promise<boolean> {
+    const requests = await this.getWFHRequestsByEmployee(employeeId);
+    return requests.some(
+      (r) =>
+        r.status === "approved" &&
+        date >= r.startDate &&
+        date <= r.endDate
+    );
+  },
+
+  async addManualAttendance(
+    employeeId: string,
+    date: string,
+    checkInTime: string,
+    checkOutTime: string | null,
+    isWorkFromHome: boolean
+  ): Promise<AttendanceRecord> {
+    const records = await this.getAttendance();
+    const newRecord: AttendanceRecord = {
+      id: uuidv4(),
+      employeeId,
+      checkInTime,
+      checkOutTime,
+      date,
+      isWorkFromHome,
+    };
+
+    records.push(newRecord);
+    await AsyncStorage.setItem(KEYS.ATTENDANCE, JSON.stringify(records));
+    return newRecord;
   },
 
   async getOfficeSettings(): Promise<OfficeSettings> {
