@@ -239,10 +239,19 @@ export default function AttendanceReportScreen() {
         <View style={[styles.summaryDivider, { backgroundColor: theme.border }]} />
         <View style={styles.summaryItem}>
           <ThemedText type="h4" style={{ color: theme.success }}>
-            {records.filter((r) => r.checkOutTime).length}
+            {records.filter((r) => !r.isWorkFromHome).length}
           </ThemedText>
           <ThemedText type="small" style={{ color: theme.textSecondary }}>
-            Completed
+            Office
+          </ThemedText>
+        </View>
+        <View style={[styles.summaryDivider, { backgroundColor: theme.border }]} />
+        <View style={styles.summaryItem}>
+          <ThemedText type="h4" style={{ color: theme.link }}>
+            {records.filter((r) => r.isWorkFromHome).length}
+          </ThemedText>
+          <ThemedText type="small" style={{ color: theme.textSecondary }}>
+            WFH
           </ThemedText>
         </View>
         <View style={[styles.summaryDivider, { backgroundColor: theme.border }]} />

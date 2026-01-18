@@ -7,6 +7,8 @@ import { BlurView } from "expo-blur";
 import EmployeeDashboardScreen from "@/screens/employee/EmployeeDashboardScreen";
 import AttendanceHistoryScreen from "@/screens/employee/AttendanceHistoryScreen";
 import LeaveRequestScreen from "@/screens/employee/LeaveRequestScreen";
+import WFHRequestScreen from "@/screens/employee/WFHRequestScreen";
+import ManualAttendanceScreen from "@/screens/employee/ManualAttendanceScreen";
 import EmployeeProfileScreen from "@/screens/employee/EmployeeProfileScreen";
 import { HeaderTitle } from "@/components/HeaderTitle";
 import { useTheme } from "@/hooks/useTheme";
@@ -14,8 +16,9 @@ import { useScreenOptions } from "@/hooks/useScreenOptions";
 
 export type EmployeeTabParamList = {
   Dashboard: undefined;
-  History: undefined;
+  Records: undefined;
   Leave: undefined;
+  WFH: undefined;
   Profile: undefined;
 };
 
@@ -61,10 +64,10 @@ export default function EmployeeTabNavigator() {
         }}
       />
       <Tab.Screen
-        name="History"
-        component={AttendanceHistoryScreen}
+        name="Records"
+        component={ManualAttendanceScreen}
         options={{
-          headerTitle: "Attendance History",
+          headerTitle: "Attendance",
           tabBarIcon: ({ color, size }) => (
             <Feather name="clock" size={size} color={color} />
           ),
@@ -77,6 +80,16 @@ export default function EmployeeTabNavigator() {
           headerTitle: "Leave Requests",
           tabBarIcon: ({ color, size }) => (
             <Feather name="calendar" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="WFH"
+        component={WFHRequestScreen}
+        options={{
+          headerTitle: "Work From Home",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="home" size={size} color={color} />
           ),
         }}
       />

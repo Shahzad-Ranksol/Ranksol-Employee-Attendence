@@ -1,12 +1,15 @@
 import React from "react";
 import { Platform, StyleSheet } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 
 import AdminDashboardScreen from "@/screens/admin/AdminDashboardScreen";
 import EmployeeManagementScreen from "@/screens/admin/EmployeeManagementScreen";
 import LeaveApprovalScreen from "@/screens/admin/LeaveApprovalScreen";
+import WFHApprovalScreen from "@/screens/admin/WFHApprovalScreen";
+import LeaveRecordsScreen from "@/screens/admin/LeaveRecordsScreen";
 import AttendanceReportScreen from "@/screens/admin/AttendanceReportScreen";
 import OfficeSettingsScreen from "@/screens/admin/OfficeSettingsScreen";
 import AdminProfileScreen from "@/screens/admin/AdminProfileScreen";
@@ -18,8 +21,8 @@ export type AdminTabParamList = {
   Dashboard: undefined;
   Employees: undefined;
   Leaves: undefined;
+  WFH: undefined;
   Reports: undefined;
-  Settings: undefined;
   Profile: undefined;
 };
 
@@ -85,22 +88,22 @@ export default function AdminTabNavigator() {
         }}
       />
       <Tab.Screen
+        name="WFH"
+        component={WFHApprovalScreen}
+        options={{
+          headerTitle: "WFH Requests",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="home" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Reports"
         component={AttendanceReportScreen}
         options={{
           headerTitle: "Attendance Report",
           tabBarIcon: ({ color, size }) => (
             <Feather name="bar-chart-2" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="Settings"
-        component={OfficeSettingsScreen}
-        options={{
-          headerTitle: "Office Settings",
-          tabBarIcon: ({ color, size }) => (
-            <Feather name="settings" size={size} color={color} />
           ),
         }}
       />
