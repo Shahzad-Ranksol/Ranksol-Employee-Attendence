@@ -37,8 +37,16 @@ The application uses a role-based navigation pattern:
 ### Key Features Implementation
 1. **Location Verification**: Uses `expo-location` to verify employee proximity to office coordinates during check-in
 2. **Authentication**: PIN-based login with email identifier, stored in AsyncStorage
-3. **Attendance Tracking**: Records check-in/check-out times with optional work-from-home flag
+3. **Attendance Tracking**: Records check-in/check-out times with work-from-home flag and manual entry support
 4. **Leave Management**: Full CRUD for leave requests with admin approval workflow
+5. **WFH Management**: Employees can request WFH dates, admins approve/reject with filtering options
+6. **Manual Attendance**: Employees can add manual attendance records (WFH requires approved request)
+7. **Admin Reports**: Enhanced attendance reports showing Office/WFH/Active breakdown
+
+### Navigation Structure
+- **Employee Tabs (5)**: Dashboard, Records (manual entry), Leave, WFH, Profile
+- **Admin Tabs (6)**: Dashboard, Employees, Leaves, WFH, Reports, Profile
+- Default admin account: admin@company.com / PIN: 1234
 
 ### Directory Structure
 - `/client` - React Native/Expo frontend code
