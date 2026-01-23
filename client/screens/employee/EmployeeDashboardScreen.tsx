@@ -112,6 +112,12 @@ export default function EmployeeDashboardScreen() {
     buttonScale.value = withSpring(0.95);
 
     try {
+      const deviceCheck = await storage.canEmployeeUseDevice(user.id);
+      if (!deviceCheck.allowed) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+        return;
+      }
+
       const location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.High,
       });
@@ -133,12 +139,23 @@ export default function EmployeeDashboardScreen() {
   };
 
   const handleCheckOut = async () => {
-    if (!todayAttendance) return;
+    if (!todayAttendance || !user) return;
+
+    if (todayAttendance.employeeId !== user.id) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      return;
+    }
 
     setIsCheckingIn(true);
     buttonScale.value = withSpring(0.95);
 
     try {
+      const deviceCheck = await storage.canEmployeeUseDevice(user.id);
+      if (!deviceCheck.allowed) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+        return;
+      }
+
       const record = await storage.checkOut(todayAttendance.id);
       setTodayAttendance(record);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);

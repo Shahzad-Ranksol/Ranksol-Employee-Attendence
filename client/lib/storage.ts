@@ -61,6 +61,8 @@ const KEYS = {
   WFH_REQUESTS: "wfh_requests",
   OFFICE_SETTINGS: "office_settings",
   CURRENT_USER: "current_user",
+  DEVICE_ID: "device_id",
+  DEVICE_BINDING: "device_binding",
 };
 
 const DEFAULT_OFFICE: OfficeSettings = {
@@ -339,6 +341,62 @@ export const storage = {
     } else {
       await AsyncStorage.removeItem(KEYS.CURRENT_USER);
     }
+  },
+
+  async getDeviceId(): Promise<string> {
+    let deviceId = await AsyncStorage.getItem(KEYS.DEVICE_ID);
+    if (!deviceId) {
+      deviceId = uuidv4();
+      await AsyncStorage.setItem(KEYS.DEVICE_ID, deviceId);
+    }
+    return deviceId;
+  },
+
+  async getDeviceBinding(): Promise<{ deviceId: string; employeeId: string } | null> {
+    try {
+      const data = await AsyncStorage.getItem(KEYS.DEVICE_BINDING);
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  },
+
+  async bindDeviceToEmployee(employeeId: string): Promise<void> {
+    const deviceId = await this.getDeviceId();
+    await AsyncStorage.setItem(
+      KEYS.DEVICE_BINDING,
+      JSON.stringify({ deviceId, employeeId })
+    );
+  },
+
+  async isDeviceBoundToEmployee(employeeId: string): Promise<boolean> {
+    const binding = await this.getDeviceBinding();
+    if (!binding) return true;
+    return binding.employeeId === employeeId;
+  },
+
+  async canEmployeeUseDevice(employeeId: string): Promise<{ allowed: boolean; boundToEmail?: string }> {
+    const binding = await this.getDeviceBinding();
+    if (!binding) {
+      return { allowed: true };
+    }
+    if (binding.employeeId === employeeId) {
+      return { allowed: true };
+    }
+    const boundEmployee = await this.getEmployeeById(binding.employeeId);
+    return { 
+      allowed: false, 
+      boundToEmail: boundEmployee?.email || "another employee" 
+    };
+  },
+
+  async getEmployeeById(id: string): Promise<Employee | null> {
+    const employees = await this.getEmployees();
+    return employees.find((e) => e.id === id) || null;
+  },
+
+  async clearDeviceBinding(): Promise<void> {
+    await AsyncStorage.removeItem(KEYS.DEVICE_BINDING);
   },
 
   async initializeDefaultData(): Promise<void> {

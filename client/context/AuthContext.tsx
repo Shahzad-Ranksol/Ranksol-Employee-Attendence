@@ -40,6 +40,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (employee.pin !== pin) {
         return { success: false, error: "Invalid PIN" };
       }
+      
+      if (!employee.isAdmin) {
+        const deviceCheck = await storage.canEmployeeUseDevice(employee.id);
+        if (!deviceCheck.allowed) {
+          return { 
+            success: false, 
+            error: `This device is registered to ${deviceCheck.boundToEmail}. Each employee must use their own device.` 
+          };
+        }
+        await storage.bindDeviceToEmployee(employee.id);
+      }
+      
       await storage.setCurrentUser(employee);
       setUser(employee);
       return { success: true };

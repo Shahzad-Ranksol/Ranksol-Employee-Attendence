@@ -42,6 +42,13 @@ The application uses a role-based navigation pattern:
 5. **WFH Management**: Employees can request WFH dates, admins approve/reject with filtering options
 6. **Manual Attendance**: Employees can add manual attendance records (WFH requires approved request)
 7. **Admin Reports**: Enhanced attendance reports showing Office/WFH/Active breakdown
+8. **Device Binding Security**: Each employee is bound to one device - prevents multiple employees from using the same device and ensures employees can only manage their own attendance
+
+### Security Features
+- **One Device Per Employee**: When an employee first logs in, their device is permanently bound to their account
+- **Device Verification**: Check-in/check-out operations verify the device binding before allowing attendance actions
+- **Admin Exemption**: Admin accounts are not bound to devices (can access from any device for management purposes)
+- **Prevention of Attendance Fraud**: Employees cannot check in/out for other employees from the same device
 
 ### Navigation Structure
 - **Employee Tabs (5)**: Dashboard, Records (manual entry), Leave, WFH, Profile
