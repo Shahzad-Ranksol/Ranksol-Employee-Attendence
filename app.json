@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Employee Attendance",
-    "slug": "employee-attendance",
+    "name": "Nimble Attendance",
+    "slug": "nimbleattendance",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "employee-attendance",
+    "scheme": "nimbleattendance",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.company.employeeattendance",
+      "bundleIdentifier": "com.nimbleattendance.app",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app needs access to your location to verify you are at the office for attendance check-in."
       }
@@ -23,8 +23,11 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.company.employeeattendance",
-      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+      "package": "com.nimbleattendance.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "output": "single",
