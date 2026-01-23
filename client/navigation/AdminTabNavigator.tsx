@@ -101,7 +101,7 @@ export default function AdminTabNavigator() {
         name="Reports"
         component={AttendanceReportScreen}
         options={{
-          headerTitle: "Attendance Report",
+          headerTitle: "Analytics & Reports",
           tabBarIcon: ({ color, size }) => (
             <Feather name="bar-chart-2" size={size} color={color} />
           ),
