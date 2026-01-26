@@ -1,19 +1,17 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
 /**
- * Gets the base URL for the Express API server (e.g., "http://localhost:3000")
+ * Gets the base URL for the Express API server
  * @returns {string} The API base URL
  */
 export function getApiUrl(): string {
-  let host = process.env.EXPO_PUBLIC_DOMAIN;
+  const apiUrl = process.env.EXPO_PUBLIC_API_URL;
 
-  if (!host) {
-    throw new Error("EXPO_PUBLIC_DOMAIN is not set");
+  if (!apiUrl) {
+    throw new Error("EXPO_PUBLIC_API_URL is not set. Add it to your .env file.");
   }
 
-  let url = new URL(`https://${host}`);
-
-  return url.href;
+  return apiUrl.endsWith("/") ? apiUrl.slice(0, -1) : apiUrl;
 }
 
 async function throwIfResNotOk(res: Response) {
